@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Philosophia - Nền tảng học tập & ôn luyện Kinh tế chính trị Mác - Lênin (MLN122)</title>
+  <meta name="description" content="Học tập lý thuyết tóm tắt và ôn thi trắc nghiệm môn Kinh tế chính trị Mác - Lênin (MLN122) với lời giải thích đáp án chi tiết và tham chiếu giáo trình trực tiếp.">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for Beautiful UI -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme"> <!-- Default to Dark Theme for premium look -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <span class="brand-name">Philosophia</span>
+        <button class="btn-close-menu" id="btn-close-menu" title="Đóng menu">&times;</button>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <button class="nav-btn active" id="nav-dashboard" data-tab="dashboard">
+              <i class="fa-solid fa-chart-pie"></i>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-theory" data-tab="theory">
+              <i class="fa-solid fa-book-open"></i>
+              <span>Học Lý Thuyết</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-practice" data-tab="practice">
+              <i class="fa-solid fa-list-check"></i>
+              <span>Luyện Tập</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-exam" data-tab="exam">
+              <i class="fa-solid fa-stopwatch"></i>
+              <span>Thi Thử</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-btn" id="nav-mistakes" data-tab="mistakes">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span>Sổ Tay Câu Sai</span>
+              <span class="badge" id="mistake-count-badge">0</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle" title="Đổi giao diện Sáng/Tối">
+          <i class="fa-solid fa-sun"></i>
+          <span>Giao diện Sáng</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content" id="main-content">
+      
+      <!-- Top Header -->
+      <header class="content-header">
+        <div class="header-search">
+          <button class="btn-menu-toggle" id="btn-menu-toggle" title="Mở menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 class="page-title" id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-user">
+          <div class="user-badge">
+            <i class="fa-solid fa-user-graduate"></i>
+            <span>Học viên MLN122</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Container -->
+      <div class="content-body">
+        
+        <!-- ================= DASHBOARD TAB ================= -->
+        <section class="tab-content active" id="tab-dashboard">
+          <div class="welcome-banner">
+            <div class="welcome-text">
+              <h2>Chào mừng bạn đến với Philosophia!</h2>
+              <p>Học tập và rèn luyện môn Kinh tế chính trị Mác - Lênin (MLN122) dễ dàng và hiệu quả hơn với phương pháp giải thích trực quan và đối chiếu lý thuyết tức thì.</p>
+            </div>
+            <div class="welcome-img">
+              <i class="fa-solid fa-brain-circuit"></i>
+            </div>
+          </div>
+
+          <!-- Stats Grid -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-database"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-total-q">709</span>
+                <span class="stat-label">Tổng số câu hỏi</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-square-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-answered-q">0</span>
+                <span class="stat-label">Câu đã làm</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-accuracy">0%</span>
+                <span class="stat-label">Tỷ lệ chính xác</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red"><i class="fa-solid fa-bug"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="stat-mistakes-q">0</span>
+                <span class="stat-label">Câu làm sai cần ôn lại</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Cards -->
+          <div class="dashboard-grid">
+            <div class="dashboard-card action-card">
+              <h3><i class="fa-solid fa-book-open text-purple"></i> Học Lý Thuyết Từng Chương</h3>
+              <p>Đọc tóm tắt kiến thức cốt lõi của 6 chương học Kinh tế chính trị theo chuẩn giáo trình của Bộ GD&ĐT.</p>
+              <button class="btn btn-primary" onclick="switchTab('theory')">Bắt đầu học <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+            
+            <div class="dashboard-card action-card">
+              <h3><i class="fa-solid fa-list-check text-blue"></i> Luyện Tập Trắc Nghiệm</h3>
+              <p>Luyện tập trắc nghiệm không giới hạn theo từng chương. Nhận giải thích chi tiết và đối chiếu lý thuyết ngay lập tức.</p>
+              <button class="btn btn-blue" onclick="switchTab('practice')">Luyện tập ngay <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+            <div class="dashboard-card action-card">
+              <h3><i class="fa-solid fa-stopwatch text-green"></i> Thi Thử (Đề Ngẫu Nhiên)</h3>
+              <p>Thử sức với đề thi thử ngẫu nhiên gồm 40 câu hỏi tổng hợp trong thời gian làm bài 45 phút.</p>
+              <button class="btn btn-green" onclick="switchTab('exam')">Vào thi thử <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= THEORY TAB ================= -->
+        <section class="tab-content" id="tab-theory">
+          <div class="theory-layout">
+            <!-- Table of Contents -->
+            <aside class="theory-sidebar">
+              <h3>Danh mục chương học</h3>
+              <ul class="chapter-list" id="theory-chapter-list">
+                <!-- Chapters will be populated dynamically -->
+              </ul>
+            </aside>
+            <!-- Theory Content Viewer -->
+            <article class="theory-viewer card">
+              <div class="theory-header">
+                <h2 id="theory-chapter-title">Chọn chương học để bắt đầu</h2>
+                <button class="btn btn-sm btn-outline-primary" id="btn-practice-this-chapter" style="display: none;">
+                  <i class="fa-solid fa-play"></i> Luyện tập chương này
+                </button>
+              </div>
+              <hr class="divider">
+              <div class="theory-body" id="theory-content-body">
+                <div class="placeholder-text">
+                  <i class="fa-solid fa-book-open-reader"></i>
+                  <p>Vui lòng chọn một chương ở danh sách bên trái để bắt đầu đọc tóm tắt lý thuyết.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= PRACTICE TAB ================= -->
+        <section class="tab-content" id="tab-practice">
+          <div class="practice-setup-container card" id="practice-setup">
+            <h2>Thiết lập chế độ luyện tập</h2>
+            <p class="subtitle">Chọn phạm vi nội dung để tạo bộ câu hỏi luyện tập phù hợp.</p>
+            
+            <div class="form-group">
+              <label for="practice-chapter-select">Chọn Chương Học:</label>
+              <select id="practice-chapter-select" class="form-control">
+                <option value="all">Tất cả các chương (Ngẫu nhiên)</option>
+                <option value="ch1">Chương 1: Đối tượng, phương pháp và chức năng của KTCT</option>
+                <option value="ch2">Chương 2: Hàng hóa, thị trường và vai trò các chủ thể</option>
+                <option value="ch3">Chương 3: Giá trị thặng dư trong nền kinh tế thị trường</option>
+                <option value="ch4">Chương 4: Cạnh tranh và độc quyền trong nền KTTT</option>
+                <option value="ch5">Chương 5: Kinh tế thị trường định hướng XHCN ở VN</option>
+                <option value="ch6">Chương 6: Công nghiệp hóa, hiện đại hóa và hội nhập quốc tế</option>
+                <option value="other">Kiến thức bổ trợ: Triết học & Chủ nghĩa xã hội khoa học</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="practice-limit-select">Số lượng câu hỏi:</label>
+              <select id="practice-limit-select" class="form-control">
+                <option value="20">20 câu hỏi</option>
+                <option value="50">50 câu hỏi</option>
+                <option value="100">100 câu hỏi</option>
+                <option value="all">Tất cả câu hỏi trong chương</option>
+              </select>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" id="btn-start-practice">
+              <i class="fa-solid fa-play"></i> Bắt đầu Luyện tập
+            </button>
+          </div>
+
+          <!-- Quiz Container -->
+          <div class="quiz-container" id="practice-quiz-container" style="display: none;">
+            <div class="quiz-header card">
+              <div class="quiz-progress-bar-wrapper">
+                <div class="quiz-progress-bar" id="practice-progress-bar" style="width: 0%;"></div>
+              </div>
+              <div class="quiz-meta-info">
+                <span id="practice-chapter-indicator"><i class="fa-solid fa-tag"></i> Chương 2</span>
+                <span id="practice-question-counter">Câu hỏi 1/20</span>
+              </div>
+            </div>
+
+            <!-- Quiz Card -->
+            <div class="quiz-card card" id="practice-question-card">
+              <h3 class="quiz-question" id="practice-question-text">Câu hỏi hiển thị ở đây...</h3>
+              <div class="quiz-options" id="practice-options-container">
+                <!-- Options populated dynamically -->
+              </div>
+              
+              <!-- Explanation Box (Hidden initially) -->
+              <div class="explanation-box" id="practice-explanation-box" style="display: none;">
+                <div class="exp-header">
+                  <span class="exp-title"><i class="fa-solid fa-circle-info"></i> Giải thích đáp án:</span>
+                  <button class="btn btn-sm btn-outline-primary" id="btn-view-theory-ref">
+                    <i class="fa-solid fa-book-open"></i> Xem lý thuyết tương ứng
+                  </button>
+                </div>
+                <div class="exp-content" id="practice-explanation-content">
+                  Giải thích hiển thị ở đây...
+                </div>
+                <div class="exp-ref" id="practice-ref-content">
+                  Tham chiếu: Giáo trình Chương 2, Mục I
+                </div>
+              </div>
+              
+              <!-- Quiz Actions -->
+              <div class="quiz-actions">
+                <button class="btn btn-outline" id="btn-practice-prev"><i class="fa-solid fa-chevron-left"></i> Câu Trước</button>
+                <button class="btn btn-outline-danger" id="btn-practice-add-mistake"><i class="fa-regular fa-star"></i> Lưu câu sai</button>
+                <button class="btn btn-primary" id="btn-practice-next">Câu Tiếp <i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+            
+            <div class="quiz-footer-actions">
+              <button class="btn btn-outline" id="btn-practice-quit"><i class="fa-solid fa-xmark"></i> Thoát Luyện Tập</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= EXAM TAB ================= -->
+        <section class="tab-content" id="tab-exam">
+          <!-- Exam Setup -->
+          <div class="practice-setup-container card" id="exam-setup">
+            <h2>Thi thử trắc nghiệm MLN122</h2>
+            <p class="subtitle">Đề thi mô phỏng định dạng thi cuối kỳ môn Kinh tế chính trị Mác - Lênin.</p>
+            
+            <div class="exam-info-box">
+              <div class="info-item">
+                <i class="fa-solid fa-list-ol text-purple"></i>
+                <div>
+                  <strong>40 Câu hỏi</strong>
+                  <span>Ngẫu nhiên từ tất cả các chương</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="fa-solid fa-clock text-blue"></i>
+                <div>
+                  <strong>45 Phút</strong>
+                  <span>Đếm ngược thời gian làm bài</span>
+                </div>
+              </div>
+              <div class="info-item">
+                <i class="fa-solid fa-graduation-cap text-green"></i>
+                <div>
+                  <strong>Điểm tối thiểu: 4.0 / 10</strong>
+                  <span>Để qua môn (tương đương 16 câu đúng)</span>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-green btn-lg btn-block" id="btn-start-exam">
+              <i class="fa-solid fa-paper-plane"></i> Bắt đầu thi ngay
+            </button>
+          </div>
+
+          <!-- Exam Interface -->
+          <div class="exam-container" id="exam-quiz-container" style="display: none;">
+            <div class="exam-header card">
+              <div class="exam-timer" id="exam-timer-display">
+                <i class="fa-solid fa-clock"></i> 45:00
+              </div>
+              <div class="exam-progress-bar-wrapper">
+                <div class="quiz-progress-bar" id="exam-progress-bar" style="width: 0%;"></div>
+              </div>
+              <div class="exam-status-info">
+                <span id="exam-question-counter">Câu hỏi 1/40</span>
+                <span id="exam-answered-counter">Đã làm: 0/40</span>
+              </div>
+            </div>
+
+            <div class="exam-layout">
+              <!-- Question Card -->
+              <div class="exam-question-wrapper">
+                <div class="quiz-card card" id="exam-question-card">
+                  <h3 class="quiz-question" id="exam-question-text">Câu hỏi thi hiển thị ở đây...</h3>
+                  <div class="quiz-options" id="exam-options-container">
+                    <!-- Options populated dynamically -->
+                  </div>
+                  
+                  <!-- Exam Navigation Buttons -->
+                  <div class="quiz-actions">
+                    <button class="btn btn-outline" id="btn-exam-prev"><i class="fa-solid fa-chevron-left"></i> Câu Trước</button>
+                    <button class="btn btn-primary" id="btn-exam-next">Câu Tiếp <i class="fa-solid fa-chevron-right"></i></button>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Question Palette Grid -->
+              <aside class="exam-palette card">
+                <h3>Bảng câu hỏi</h3>
+                <div class="palette-grid" id="exam-palette-grid">
+                  <!-- Question numbers populated dynamically -->
+                </div>
+                <hr class="divider">
+                <button class="btn btn-danger btn-block" id="btn-exam-submit">
+                  <i class="fa-solid fa-square-check"></i> Nộp Bài Thi
+                </button>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Exam Results Screen -->
+          <div class="exam-result-container card" id="exam-results" style="display: none;">
+            <div class="result-header">
+              <div class="result-score-circle" id="result-score-circle">
+                <span class="score-num" id="result-score-val">8.5</span>
+                <span class="score-lbl">Điểm số</span>
+              </div>
+              <h2 id="result-title">Chúc mừng! Bạn đã đạt yêu cầu</h2>
+              <p class="subtitle" id="result-summary">Đúng 34/40 câu | Thời gian làm bài: 25:12</p>
+            </div>
+
+            <hr class="divider">
+            
+            <h3>Chi tiết kết quả thi thử</h3>
+            <div class="result-details-list" id="exam-result-details">
+              <!-- Dynamic list of reviewed questions with correct/incorrect status -->
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-outline-primary" id="btn-exam-retry"><i class="fa-solid fa-rotate-left"></i> Thi Lại Đề Khác</button>
+              <button class="btn btn-primary" onclick="switchTab('dashboard')"><i class="fa-solid fa-house"></i> Về Dashboard</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= MISTAKES TAB ================= -->
+        <section class="tab-content" id="tab-mistakes">
+          <div class="mistakes-header card">
+            <h2>Sổ tay các câu làm sai (Mistake Inbox)</h2>
+            <p>Hệ thống tự động lưu trữ các câu hỏi bạn trả lời sai trong quá trình Luyện Tập và Thi Thử. Hãy ôn tập lại cho đến khi trả lời đúng.</p>
+            <div class="mistakes-meta">
+              <span class="badge badge-red" id="mistakes-badge-count">0 Câu làm sai</span>
+              <button class="btn btn-sm btn-outline-danger" id="btn-clear-all-mistakes" style="display: none;">
+                <i class="fa-solid fa-trash-can"></i> Xóa tất cả sổ tay
+              </button>
+            </div>
+          </div>
+
+          <!-- Empty Mistakes State -->
+          <div class="placeholder-text card" id="mistakes-empty-state">
+            <i class="fa-solid fa-circle-check text-green" style="font-size: 4rem;"></i>
+            <h3>Tuyệt vời! Sổ tay câu sai trống</h3>
+            <p>Bạn chưa làm sai câu hỏi nào hoặc đã ôn tập hoàn thành tất cả các câu làm sai. Hãy tiếp tục luyện tập!</p>
+          </div>
+
+          <!-- Mistakes List / Quiz Container -->
+          <div class="mistakes-quiz-container" id="mistakes-quiz-container" style="display: none;">
+            <div class="quiz-card card" id="mistakes-question-card">
+              <div class="mistakes-meta-top">
+                <span class="mistake-item-counter" id="mistake-item-counter">Câu hỏi 1/5 trong Sổ tay</span>
+              </div>
+              
+              <h3 class="quiz-question" id="mistakes-question-text">Câu hỏi sai hiển thị ở đây...</h3>
+              <div class="quiz-options" id="mistakes-options-container">
+                <!-- Options populated dynamically -->
+              </div>
+              
+              <!-- Explanation Box for mistakes -->
+              <div class="explanation-box" id="mistakes-explanation-box" style="display: none;">
+                <div class="exp-header">
+                  <span class="exp-title"><i class="fa-solid fa-circle-info"></i> Giải thích đáp án:</span>
+                  <button class="btn btn-sm btn-outline-primary" id="btn-view-theory-ref-mistakes">
+                    <i class="fa-solid fa-book-open"></i> Xem lý thuyết tương ứng
+                  </button>
+                </div>
+                <div class="exp-content" id="mistakes-explanation-content">
+                  Giải thích hiển thị ở đây...
+                </div>
+                <div class="exp-ref" id="mistakes-ref-content">
+                  Tham chiếu: Giáo trình Chương 2, Mục I
+                </div>
+              </div>
+
+              <div class="quiz-actions">
+                <button class="btn btn-outline" id="btn-mistakes-prev"><i class="fa-solid fa-chevron-left"></i> Câu Trước</button>
+                <button class="btn btn-outline-success" id="btn-mistakes-remove"><i class="fa-solid fa-trash"></i> Xóa khỏi Sổ tay</button>
+                <button class="btn btn-primary" id="btn-mistakes-next">Câu Tiếp <i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Right Drawer Panel for Quick Theory Reference [CRITICAL FEATURE] -->
+    <aside class="theory-drawer" id="theory-drawer">
+      <div class="drawer-header">
+        <h3 id="drawer-title"><i class="fa-solid fa-book-open"></i> Tham Chiếu Lý Thuyết</h3>
+        <button class="btn-close-drawer" id="btn-close-drawer" title="Đóng bảng lý thuyết">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawer-content-body">
+        Nội dung lý thuyết tham chiếu sẽ tải ở đây...
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Load Data files first -->
+  <script src="js/theory.js"></script>
+  <script src="js/questions.js"></script>
+  <!-- Load main app logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
